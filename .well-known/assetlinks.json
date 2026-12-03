@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.giovanapessoa.twa",
+      "sha256_cert_fingerprints": [
+        "64:E4:45:8D:A4:43:99:49:AD:6A:05:EE:05:AB:6D:16:9D:79:FB:CA:E4:A6:84:BA:40:FF:27:21:57:28:72:26"
+      ]
+    }
+  }
+]

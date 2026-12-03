@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F0DE">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Nosso Progresso">
+<title>Nosso Progresso</title>
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B6A34' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/></svg>">
+<link rel="apple-touch-icon" href="focinho.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;800&display=swap">
+
+<style>
+:root{--bg:#F6F0DE;--card:#FFFBEF;--ink:#2F3130;--mute:#6c6850;--line:#e6dec4;--btn:#6B6A34;--btnt:#fff;--p0:#E98F91;--p1:#94CBE4;--l0:#c4565a;--l1:#3b8bb5;--w1:rgba(233,143,145,.38);--w2:rgba(148,203,228,.45);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1e19;--card:#2a2923;--ink:#f3eedc;--mute:#b5b098;--line:#3c3a30;--btn:#B9B66E;--btnt:#23221b;--l0:#f0a0a2;--l1:#8fd0ee;--w1:rgba(233,143,145,.16);--w2:rgba(148,203,228,.16);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1f1e19;--card:#2a2923;--ink:#f3eedc;--mute:#b5b098;--line:#3c3a30;--btn:#B9B66E;--btnt:#23221b;--l0:#f0a0a2;--l1:#8fd0ee;--w1:rgba(233,143,145,.16);--w2:rgba(148,203,228,.16);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;color:var(--ink);font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45;background:radial-gradient(ellipse 65% 240px at 12% 0,var(--w1),transparent 70%),radial-gradient(ellipse 65% 240px at 88% 0,var(--w2),transparent 70%),var(--bg);background-repeat:no-repeat}
+.wrap{max-width:640px;margin:0 auto;padding:18px 16px 100px}
+h1,h3,h4{font-family:"Fraunces",Georgia,serif;margin:0}
+h1{font-size:32px;line-height:1.1;text-align:center}
+h3{font-size:19px;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+h4{font-size:15px;margin-top:8px;margin-bottom:4px;color:var(--btn)}
+.hd{margin-bottom:16px;text-align:center}
+.sub{color:var(--mute);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.two .card{margin:0}
+.big{font-family:"Fraunces",Georgia,serif;font-size:30px;font-weight:700}
+.kv{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:14px;align-items:center}
+.meter{height:8px;border-radius:4px;background:var(--line);margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:4px}
+.acts{display:grid;gap:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.row>*{flex:1 1 110px;min-width:0}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%}
+textarea{resize:vertical;min-height:70px}
+.fl{display:block;font-size:13px;color:var(--mute);margin-bottom:8px}
+.fl input,.fl textarea,.fl select{margin-top:3px}
+.btn{border:0;border-radius:12px;padding:12px 14px;background:var(--btn);color:var(--btnt);font:700 15px inherit;font-family:inherit;cursor:pointer;width:100%;text-align:center;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn-sec{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn-sm{padding:4px 10px;font-size:12px;border-radius:8px;width:auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;margin-bottom:10px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 13px inherit;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.chip.on{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+.item{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.grow{flex:1;min-width:0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;flex:none}
+.x{all:unset;cursor:pointer;color:var(--mute);padding:4px 8px;font-size:18px}
+.vm{color:var(--mute);padding:4px 0;text-align:center}
+.leg{display:flex;gap:14px;justify-content:center;font-size:13px}
+.leg i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.ax{fill:var(--mute);font-size:10px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 6px;border-top:1px solid var(--line);text-align:left}
+th{border-top:0}
+small{color:var(--mute)}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;background:var(--line);color:var(--ink)}
+.badge-green{background:#d4edda;color:#155724}
+.badge-yellow{background:#fff3cd;color:#856404}
+.badge-red{background:#f8d7da;color:#721c24}
+.rec-card{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--bg)}
+.rec-body{white-space:pre-wrap;font-size:14px;margin-top:6px;background:var(--card);padding:10px;border-radius:8px;border:1px solid var(--line)}
+.mascot-img{width:80px;height:80px;border-radius:0;display:block;margin:0 auto 8px;object-fit:cover;border:2px}
+.status-pill{font-size:11px;padding:3px 8px;border-radius:999px;background:var(--line);color:var(--mute);display:inline-flex;align-items:center;gap:4px;margin-top:4px}
+.status-pill.online{background:#d4edda;color:#155724}
+.user-badge{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:700;font-size:12px;margin-top:4px}
+
+.wedding-banner{background:linear-gradient(135deg, rgba(233,143,145,0.25), rgba(185,182,110,0.25));border:1px solid var(--p0);border-radius:18px;padding:16px;margin-bottom:14px;text-align:center}
+.wedding-days{font-family:"Fraunces",Georgia,serif;font-size:34px;font-weight:700;color:var(--l0);margin:4px 0}
+.task-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.task-item.done span{text-decoration:line-through;color:var(--mute)}
+
+.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;z-index:999;padding:20px}
+.modal-box{background:var(--bg);border-radius:24px;padding:24px;max-width:380px;width:100%;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,0.3);border:2px solid var(--line)}
+
+.icon{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:middle}
+.icon.sm{width:16px;height:16px;stroke-width:2.2}
+.nav button .icon{width:20px;height:20px}
+
+.mural-card{background:var(--card);border-left:4px solid var(--btn);border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:0 2px 5px rgba(0,0,0,.03)}
+.timer-display{font-family:"Fraunces",Georgia,serif;font-size:42px;text-align:center;font-weight:700;color:var(--btn);margin:10px 0;letter-spacing:2px}
+.ex-row{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px}
+
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:1px;background:var(--card);border-top:1px solid var(--line);padding:6px 2px calc(6px + env(safe-area-inset-bottom,0px));z-index:99}
+.nav button{flex:1;border:0;background:transparent;color:var(--mute);border-radius:8px;padding:4px 1px;font:700 10px inherit;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.nav button span{font-size:10px;white-space:nowrap}
+.nav button.on{background:var(--bg);color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--l1);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.card{animation:in .3s ease-out}@keyframes in{from{opacity:0}}}
+</style>
+
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+<div id="modalSelectPessoa" class="modal-overlay" style="display:none">
+  <div class="modal-box">
+    <img src="focinho.svg" onerror="this.onerror=null;this.src='focinho.svg'" alt="Mascote" class="mascot-img">
+    <h3>Quem é você?</h3>
+    <p class="sub">Selecione seu perfil para usar o aplicativo no seu celular:</p>
+    <div style="display:grid;gap:12px;margin-top:16px">
+      <button class="btn" style="background:var(--p0);color:#fff" onclick="confirmSelectUser(0)">Giovana</button>
+      <button class="btn" style="background:var(--l1);color:#fff" onclick="confirmSelectUser(1)">Ian</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap"><div class="hd" id="hd"></div><div id="main"></div></div>
+<div class="nav" id="nav"></div>
+
+<script>
+const ICONS = {
+  home: `<svg class="icon" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
+  treino: `<svg class="icon" viewBox="0 0 24 24"><path d="M2 12h20"/><path d="M6 7v10"/><path d="M18 7v10"/><path d="M4 9v6"/><path d="M20 9v6"/></svg>`,
+  receitas: `<svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h6"/><path d="M8 11h8"/></svg>`,
+  progresso: `<svg class="icon" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>`,
+  casamento: `<svg class="icon" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`,
+  perfil: `<svg class="icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
+  agua: `<svg class="icon sm" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>`,
+  tempo: `<svg class="icon sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+  nuvem: `<svg class="icon sm" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>`,
+  backup: `<svg class="icon sm" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>`,
+  mural: `<svg class="icon sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+  humor: `<svg class="icon sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>`,
+  lista: `<svg class="icon sm" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>`,
+  regua: `<svg class="icon sm" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0l12.6 12.6z"/><line x1="14.5" y1="12.5" x2="17" y2="15"/><line x1="11.5" y1="9.5" x2="14" y2="12"/><line x1="8.5" y1="6.5" x2="11" y2="9"/></svg>`,
+  plus: `<svg class="icon sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
+  convidados: `<svg class="icon sm" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+  fornecedores: `<svg class="icon sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>`,
+  enxoval: `<svg class="icon sm" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>`,
+  moveis: `<svg class="icon sm" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>`,
+  check: `<svg class="icon sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>`,
+  pending: `<svg class="icon sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+  cancel: `<svg class="icon sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`,
+  cofre: `<svg class="icon sm" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>`,
+  lock: `<svg class="icon sm" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`
+};
+
+const HUMOR_STATES = [
+  { emoji: '🤩', label: 'Entusiasmado', desc: 'Animado e cheio de energia' },
+  { emoji: '😄', label: 'Feliz', desc: 'Alegre e de bom humor' },
+  { emoji: '🥰', label: 'Amoroso', desc: 'Sentindo carinho e afeto' },
+  { emoji: '😌', label: 'Tranquilo', desc: 'Em paz e relaxado' },
+  { emoji: '😎', label: 'Confiante', desc: 'Seguro e determinado' },
+  { emoji: '🙏', label: 'Grato', desc: 'Sentindo gratidão' },
+  { emoji: '😊', label: 'Satisfeito', desc: 'Contente e realizado' },
+  { emoji: '😐', label: 'Neutro', desc: 'Nem bem, nem mal' },
+  { emoji: '🤔', label: 'Reflexivo', desc: 'Pensativo e introspectivo' },
+  { emoji: '😕', label: 'Confuso', desc: 'Com dúvidas e incertezas' },
+  { emoji: '🥺', label: 'Carente', desc: 'Precisando de atenção e afeto' },
+  { emoji: '😴', label: 'Cansado', desc: 'Com pouca energia' },
+  { emoji: '😔', label: 'Triste', desc: 'Desanimado e abatido' },
+  { emoji: '😞', label: 'Decepcionado', desc: 'Com expectativas frustradas' },
+  { emoji: '😟', label: 'Preocupado', desc: 'Inquieto com alguma situação' },
+  { emoji: '😰', label: 'Ansioso', desc: 'Apreensivo e agitado' },
+  { emoji: '😤', label: 'Frustrado', desc: 'Insatisfeito com alguma situação' },
+  { emoji: '😠', label: 'Irritado', desc: 'Impaciente e incomodado' },
+  { emoji: '😢', label: 'Magoado', desc: 'Emocionalmente ferido' },
+  { emoji: '😩', label: 'Sobrecarregado', desc: 'Esgotado física ou emocionalmente' }
+];
+
+const THERMO_LEVELS = {
+  10: { label: 'Apaixonado e realizado', color: '#2e7d32' },
+  9:  { label: 'Muito feliz', color: '#388e3c' },
+  8:  { label: 'Amado e valorizado', color: '#66bb6a' },
+  7:  { label: 'Feliz e confortável', color: '#8bc34a' },
+  6:  { label: 'Bem, mas sinto falta de algo', color: '#cddc39' },
+  5:  { label: 'Indiferente ou confuso', color: '#ffca28' },
+  4:  { label: 'Carente e inseguro', color: '#ffa726' },
+  3:  { label: 'Triste e distante', color: '#ff7043' },
+  2:  { label: 'Magoado e decepcionado', color: '#f44336' },
+  1:  { label: 'Em sofrimento emocional', color: '#d32f2f' }
+};
+
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyC8xgcejSdKfMgzEL9FYn_bRDohbCZXKNc",
+  authDomain: "nossoamor-dbc03.firebaseapp.com",
+  projectId: "nossoamor-dbc03",
+  storageBucket: "nossoamor-dbc03.firebasestorage.app",
+  messagingSenderId: "344377654377",
+  appId: "1:344377654377:web:b4a6b166fe5edd193d76f8",
+  measurementId: "G-JQY386XQB1"
+};
+
+(function(){
+  const manifest = {
+    name: "Nosso Progresso",
+    short_name: "NossoProgresso",
+    start_url: "./",
+    display: "standalone",
+    background_color: "#F6F0DE",
+    theme_color: "#F6F0DE",
+    icons: [{ src: "Ilustração_Sem_Título.jpg", sizes: "512x512", type: "image/jpeg" }]
+  };
+  const blob = new Blob([JSON.stringify(manifest)], {type: 'application/json'});
+  const link = document.createElement('link');
+  link.rel = 'manifest';
+  link.href = URL.createObjectURL(blob);
+  document.head.appendChild(link);
+})();
+
+if ('serviceWorker' in navigator) {
+  const swCode = `
+    const CACHE = 'np-v14';
+    self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./']))));
+    self.addEventListener('fetch', e => e.respondWith(caches.match(e.request).then(r => r || fetch(e.request))));
+  `;
+  const blob = new Blob([swCode], {type: 'text/javascript'});
+  navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(()=>{});
+}
+
+const $=id=>document.getElementById(id);
+const iso=d=>d.toLocaleDateString('sv'),TODAY=iso(new Date()),YM=TODAY.slice(0,7);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fd=s=>s.split('-').reverse().slice(0,2).join('/');
+const fn=v=>(+v).toLocaleString('pt-BR',{maximumFractionDigits:1});
+const fc=v=>(+v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const sd=(a,b)=>a.d.localeCompare(b.d)||(a.id-b.id);
+
+const DEF=()=>({
+  n:['Giovana','Ian'],
+  pf:[{alt:'',obj:'',mp:'',ma:2500},{alt:'',obj:'',mp:'',ma:2500}],
+  w:[],
+  r:[],
+  a:[],
+  c:[],
+  m:[],
+  h:[],
+  fichas:[],
+  weddingDate: '',
+  weddingGoal: 0,
+  weddingSaved: 0,
+  guests: [],
+  vendors: [],
+  enxoval: [],
+  furniture: [],
+  fbConfig: null
+});
+
+let S=DEF(),tab='h',me=null,recipeCat='',recipeSearch='',db=null,docRef=null,isCloudActive=false,authReady=false;
+let timerSeconds = 0, timerInterval = null, timerRunning = false;
+let tempExList = [];
+let subTabCasamento = 'convidados';
+let enxovalCatSel = 'Todas';
+let isWeddingUnlocked = false;
+
+try{
+  const l=localStorage.getItem('np');
+  if(l) S=Object.assign(DEF(),JSON.parse(l));
+  const savedMe = localStorage.getItem('np_me');
+  if(savedMe !== null && savedMe !== undefined) me = +savedMe;
+}catch(e){}
+
+const nm=i=>esc(S.n[i]);
+const dot=i=>`<span class="dot" style="background:var(--p${i})"></span>`;
+const of=(k,i)=>(S[k]||[]).filter(x=>x.p==i).sort(sd);
+const sum=(a,k)=>a.reduce((t,x)=>t+(+x[k]||0),0);
+const delta=(a,b)=>{const v=+(a-b).toFixed(1);return (v>0?'+':'')+fn(v)};
+
+function confirmSelectUser(idx) {
+  me = idx;
+  try { localStorage.setItem('np_me', idx); } catch(e){}
+  $('modalSelectPessoa').style.display = 'none';
+  render();
+}
+
+function iniciarFirestoreListener() {
+  db = firebase.firestore();
+  docRef = db.collection('nosso_progresso').doc('estado_casal');
+  authReady = true;
+
+  docRef.onSnapshot(doc => {
+    isCloudActive = true;
+    if (doc.exists) {
+      S = Object.assign(DEF(), doc.data());
+      try { localStorage.setItem('np', JSON.stringify(S)); } catch(e){}
+      const activeEl = document.activeElement;
+      if (!(activeEl && activeEl.matches('input, select, textarea'))) render();
+    } else {
+      docRef.set(S, { merge: true }).catch(err => console.error("Erro ao recriar doc:", err));
+    }
+    render();
+  }, err => {
+    console.error("Erro na sincronização:", err);
+    isCloudActive = false;
+    render();
+  });
+}
+
+function setupFirebase() {
+  const cfg = FIREBASE_CONFIG || S.fbConfig;
+  if (cfg && cfg.apiKey && cfg.projectId) {
+    try {
+      if (!firebase.apps.length) firebase.initializeApp(cfg);
+      const auth = firebase.auth();
+
+      if (auth.currentUser) {
+        iniciarFirestoreListener();
+      } else {
+        auth.signInAnonymously().then(() => {
+          iniciarFirestoreListener();
+        }).catch(err => {
+          console.error("Erro no login anônimo:", err);
+          isCloudActive = false;
+          render();
+        });
+      }
+    } catch(e) {
+      console.error("Erro ao iniciar Firebase:", e);
+      isCloudActive = false;
+      render();
+    }
+  } else {
+    isCloudActive = false;
+  }
+}
+
+function save(){
+  try{localStorage.setItem('np',JSON.stringify(S))}catch(e){}
+  const cfg = FIREBASE_CONFIG || S.fbConfig;
+  if(!docRef && cfg && cfg.apiKey && cfg.projectId){
+    setupFirebase();
+  }
+  if(authReady && docRef && firebase.auth().currentUser){
+    docRef.set(S).then(() => {
+      if(!isCloudActive){ isCloudActive = true; render(); }
+    }).catch(err => {
+      console.error("Erro ao salvar na nuvem:", err);
+    });
+  }
+}
+
+const T=[
+  ['h', ICONS.home, 'Início'],
+  ['w', ICONS.treino, 'Treino'],
+  ['r', ICONS.receitas, 'Receitas'],
+  ['p', ICONS.progresso, 'Progresso'],
+  ['c', ICONS.casamento, 'Nós'],
+  ['e', ICONS.perfil, 'Perfil']
+];
+
+function go(k){tab=k;render();scrollTo(0,0)}
+
+function render(){
+  if (me === null || me === undefined || isNaN(me)) {
+    $('modalSelectPessoa').style.display = 'flex';
+    return;
+  } else {
+    $('modalSelectPessoa').style.display = 'none';
+  }
+
+  const mascotHtml = `<img src="focinho.svg" onerror="this.onerror=null;this.src='focinho.svg'" alt="Mascote" class="mascot-img">`;
+  const userColor = me === 0 ? 'var(--p0)' : 'var(--l1)';
+
+  $('hd').innerHTML=`${mascotHtml}<h1>Nosso progresso</h1>
+  <div><span class="user-badge" style="background:${userColor};color:#fff">${nm(me)}</span></div>
+  <div><span class="status-pill ${isCloudActive?'online':''}">${isCloudActive?ICONS.nuvem+' Nuvem Ativa':ICONS.backup+' Armazenamento Local'}</span></div>`;
+  $('main').innerHTML={h:vH,w:vW,r:vR,p:vP,c:vC,e:vE}[tab]();
+  $('nav').innerHTML=T.map(([k,ic,l])=>`<button class="${tab==k?'on':''}" onclick="go('${k}')">${ic}<span>${l}</span></button>`).join('');
+}
+
+/* CRONÔMETRO */
+function playBeep() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.frequency.value = 880;
+    osc.type = 'sine';
+    osc.start();
+    gain.gain.setValueAtTime(1, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.8);
+    osc.stop(ctx.currentTime + 0.8);
+  } catch(e){}
+}
+
+function setTimer(sec){
+  clearInterval(timerInterval);
+  timerSeconds = sec;
+  timerRunning = true;
+  updateTimerUI();
+  timerInterval = setInterval(()=>{
+    timerSeconds--;
+    if(timerSeconds <= 0){
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerSeconds = 0;
+      playBeep();
+    }
+    updateTimerUI();
+  }, 1000);
+}
+
+function stopTimer(){
+  clearInterval(timerInterval);
+  timerRunning = false;
+  timerSeconds = 0;
+  updateTimerUI();
+}
+
+function updateTimerUI(){
+  const el = $('timerDisp');
+  if(!el) return;
+  const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+  const s = String(timerSeconds % 60).padStart(2, '0');
+  el.innerText = `${m}:${s}`;
+}
+
+/* INÍCIO */
+function vH(){
+  const recados = (S.m||[]).slice().reverse().slice(0,4);
+
+  let weddingCardHtml = '';
+  if (S.weddingDate) {
+    const diff = Math.ceil((new Date(S.weddingDate) - new Date(TODAY)) / (1000 * 60 * 60 * 24));
+
+    weddingCardHtml = `
+    <div class="wedding-banner" onclick="go('c')" style="cursor:pointer">
+      <h3>${ICONS.casamento} Nosso Grande Dia</h3>
+      <div class="wedding-days">${diff > 0 ? `Faltam ${diff} dias!` : (diff === 0 ? 'É HOJE!' : 'Já se casaram!')}</div>
+      <div class="sub">${fd(S.weddingDate)} · Clique para ver os preparativos</div>
+      ${S.weddingGoal > 0 ? `
+        <div class="kv" style="margin-top:8px">
+          <span>Cofre do Casamento</span>
+          <b>${fc(S.weddingSaved || 0)} / ${fc(S.weddingGoal)}</b>
+        </div>
+        <div class="meter"><i style="width:${Math.min(100, (S.weddingSaved||0)/(S.weddingGoal)*100)}%;background:var(--l0)"></i></div>
+      ` : ''}
+    </div>`;
+  }
+
+  const cards=[0,1].map(i=>{
+    const b=of('c',i),u=b[b.length-1],a=b[b.length-2],pf=S.pf[i],mp=+pf.mp;
+    const tr=new Set((S.w||[]).filter(x=>x.p==i&&x.d.startsWith(YM)).map(x=>x.d)).size;
+    const ml=sum((S.a||[]).filter(x=>x.p==i&&x.d==TODAY),'ml'),ma=+pf.ma||2500;
+    const isMe = (i === me);
+
+    const hHoje = (S.h||[]).find(x=>x.p==i&&x.d==TODAY);
+    const moodStr = hHoje ? `${hHoje.emoji||''} ${hHoje.mood||''}` : 'Não registrado';
+    const thermoVal = hHoje && hHoje.thermo ? hHoje.thermo : null;
+    const thermoObj = thermoVal ? THERMO_LEVELS[thermoVal] : null;
+
+    return `<div class="card" style="border-top:5px solid var(--p${i})">
+      <h3>${nm(i)} ${isMe ? '<small>(Você)</small>' : ''}</h3>
+
+      <div class="kv" style="margin-top:4px">
+        <span>Humor hoje</span>
+        <b>${moodStr}</b>
+      </div>
+
+      ${thermoObj ? `
+        <div class="kv" style="margin-top:6px">
+          <span>Termômetro</span>
+          <b>${thermoVal}/10 · ${thermoObj.label}</b>
+        </div>
+        <div class="meter"><i style="width:${thermoVal*10}%;background:${thermoObj.color}"></i></div>
+      ` : ''}
+
+      <div class="big" style="margin:10px">${u?fn(u.peso)+' kg':'—'}</div>
+      <div class="sub">${u?(a?delta(u.peso,a.peso)+' kg desde '+fd(a.d):'primeira medição'):'sem medições'}${u&&mp?' · meta '+fn(mp)+' kg':''}</div>
+
+      <div class="kv" style="margin-top:8px"><span>Treinos no mês</span><b>${tr}</b></div>
+
+      <div class="kv" style="margin-top:10px">
+        <div><span>Água hoje</span><br><b>${fn(ml)} / ${fn(ma)} mL</b></div>
+        ${isMe ? `<button class="btn btn-sm" onclick="addA(${i},250)">${ICONS.plus} 250 mL</button>` : ''}
+      </div>
+      <div class="meter"><i style="width:${Math.min(100,ml/ma*100)}%;background:var(--p${i})"></i></div>
+    </div>`;
+  }).join('');
+
+  const hMeuHoje = (S.h||[]).find(x=>x.p==me&&x.d==TODAY);
+  const curMoodSelect = hMeuHoje ? `${hMeuHoje.emoji} ${hMeuHoje.mood}` : '';
+  const curThermoSelect = hMeuHoje ? (hMeuHoje.thermo || 10) : 10;
+
+  return `
+  <div class="card">
+    <h3>${ICONS.mural} Recadinhos</h3>
+    <div class="row">
+      <input id="mtxt" placeholder="Deixe um recado fofo para seu amor...">
+      <button class="btn" style="flex:0 0 80px" onclick="addMural()">Enviar</button>
+    </div>
+    <div style="margin-top:10px">
+      ${recados.length ? recados.map(m=>`
+        <div class="mural-card" style="border-left-color:var(--p${m.p})">
+          <div class="item" style="padding:0;border:0">
+            ${dot(m.p)}<div class="grow"><b>${nm(m.p)}</b> <small>· ${fd(m.d)}</small></div>
+            ${m.p === me ? `<button class="x" onclick="del('m',${m.id})">×</button>` : ''}
+          </div>
+          <div style="margin-top:4px;font-size:14px">${esc(m.txt)}</div>
+        </div>
+      `).join('') : '<div class="vm">Nenhum recado no mural ainda. Escreva o primeiro!</div>'}
+    </div>
+  </div>
+  <div class="two">${cards}</div>
+
+  <div class="card" style="margin-top:10px">
+    <h3>${ICONS.humor} Humor</h3>
+    <div class="sub" style="margin-bottom:10px">Como você (${nm(me)}) está se sentindo hoje?</div>
+
+    <label class="fl">Estado Emocional (20 Humores)
+      <select id="hmood" aria-label="Estado Emocional">
+        ${HUMOR_STATES.map(s => {
+          const val = `${s.emoji} ${s.label}`;
+          const sel = val === curMoodSelect ? 'selected' : '';
+          return `<option value="${val}" ${sel}>${s.emoji} ${s.label} — ${s.desc}</option>`;
+        }).join('')}
+      </select>
+    </label>
+
+    <label class="fl" style="margin-top:10px">Termômetro do Relacionamento (1 a 10)
+      <select id="hthermo" aria-label="Termômetro do Relacionamento">
+        ${Object.keys(THERMO_LEVELS).sort((a,b)=>b-a).map(lvl => {
+          const t = THERMO_LEVELS[lvl];
+          const sel = +lvl === +curThermoSelect ? 'selected' : '';
+          return `<option value="${lvl}" ${sel}>${lvl} - ${t.label}</option>`;
+        }).join('')}
+      </select>
+    </label>
+
+    <button class="btn btn-sec" style="margin-top:12px" onclick="addHumor()">${ICONS.check} Salvar Meu Registro de Hoje</button>
+  </div>
+
+  ${weddingCardHtml}
+`;
+}
+
+function addMural(){
+  const txt = $('mtxt').value.trim();
+  if(!txt) return;
+  if(!S.m) S.m = [];
+  const agora = Date.now();
+  S.m.push({id: agora, createdAt: agora, p: me, d: TODAY, txt});
+  save(); render();
+}
+
+function addHumor(){
+  if(!S.h) S.h = [];
+  const moodVal = $('hmood').value;
+  const thermoVal = +$('hthermo').value;
+  const parts = moodVal.split(' ');
+  const emoji = parts[0];
+  const mood = parts.slice(1).join(' ');
+
+  S.h = S.h.filter(x=>!(x.p==me && x.d==TODAY));
+  S.h.push({
+    id: Date.now(),
+    p: me,
+    d: TODAY,
+    emoji,
+    mood,
+    thermo: thermoVal
+  });
+  save(); render();
+}
+
+/* TREINO */
+function vW(){
+  const fichas = S.fichas || [];
+  const hist = (S.w || []).slice().reverse().slice(0, 8);
+
+  const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+  const s = String(timerSeconds % 60).padStart(2, '0');
+
+  return `
+  <div class="card" style="text-align:center">
+    <h3>${ICONS.tempo} Cronômetro</h3>
+    <div class="timer-display" id="timerDisp">${m}:${s}</div>
+    <div class="chips" style="justify-content:center">
+      <button class="chip" onclick="setTimer(30)">30s</button>
+      <button class="chip" onclick="setTimer(60)">60s</button>
+      <button class="chip" onclick="setTimer(90)">90s</button>
+      <button class="chip" onclick="setTimer(120)">2 min</button>
+      <button class="chip" onclick="stopTimer()" style="background:#c4565a;color:#fff;border-color:#c4565a">Parar</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>${ICONS.treino} Iniciar ficha</h3>
+    ${fichas.length ? `
+      <div class="row">
+        <select id="execFichaSel" aria-label="Selecione a Ficha">
+          ${fichas.map(f=>`<option value="${f.id}">${nm(f.p)} · ${esc(f.titulo)} (${f.exercicios.length} ex)</option>`).join('')}
+        </select>
+      </div>
+      <button class="btn" onclick="carregarFichaExec()">Carregar Exercícios da Ficha</button>
+      <div id="areaExecFicha" style="margin-top:12px"></div>
+    ` : '<div class="vm">Nenhuma ficha criada ainda. Crie sua primeira ficha abaixo!</div>'}
+  </div>
+
+  <div class="card">
+    <h3>${ICONS.lista} Criar nova ficha (${nm(me)})</h3>
+    <input id="fichaTitulo" placeholder="Nome da Ficha (ex.: Treino A - Pernas & Glúteo)">
+
+    <h4 style="margin-top:10px">Exercícios da Ficha</h4>
+    <div id="listaExTemp">${renderExTempList()}</div>
+
+    <div class="ex-row" style="margin-top:8px">
+      <div class="row"><input id="newExNome" placeholder="Exercício (ex.: Agachamento)"></div>
+      <div class="row">
+        <input id="newExS" type="number" placeholder="Séries">
+        <input id="newExR" type="number" placeholder="Reps">
+        <input id="newExC" type="number" step="0.5" placeholder="Carga kg">
+      </div>
+      <button class="btn btn-sec" onclick="addExTemp()">${ICONS.plus} Adicionar Exercício</button>
+    </div>
+
+    <button class="btn" style="margin-top:10px" onclick="salvarFichaCompleta()">Salvar Minha Ficha</button>
+  </div>
+
+  <div class="card">
+    <h3>Fichas Cadastradas</h3>
+    ${fichas.length ? fichas.map(f => `
+      <div class="rec-card">
+        <div class="item">
+          ${dot(f.p)}
+          <div class="grow">
+            <b>${esc(f.titulo)}</b>
+            <div class="sub">${nm(f.p)} · ${f.exercicios.length} exercícios</div>
+          </div>
+          ${f.p === me ? `<button class="x" onclick="del('fichas',${f.id})">×</button>` : ''}
+        </div>
+        <div class="rec-body">
+          ${f.exercicios.map(e => `<div>• <b>${esc(e.nome)}</b>: ${e.s}x${e.r} ${e.c?`(${fn(e.c)} kg)`:''}</div>`).join('')}
+        </div>
+      </div>
+    `).join('') : '<div class="vm">Nenhuma ficha cadastrada.</div>'}
+  </div>
+
+  <div class="card">
+    <h3>Histórico</h3>
+    ${hist.length ? hist.map(x => `
+      <div class="item">
+        ${dot(x.p)}
+        <div class="grow">
+          <b>${esc(x.titulo)}</b>
+          <div class="sub">${nm(x.p)} · ${fd(x.d)} · ${x.exercicios ? x.exercicios.length : 0} exercícios concluídos</div>
+        </div>
+        ${x.p === me ? `<button class="x" onclick="del('w',${x.id})">×</button>` : ''}
+      </div>
+    `).join('') : '<div class="vm">Nenhum treino concluído ainda.</div>'}
+  </div>`;
+}
+
+function renderExTempList(){
+  if(!tempExList.length) return '<div class="sub" style="text-align:center;padding:6px">Nenhum exercício adicionado a esta ficha.</div>';
+  return tempExList.map((e, idx) => `
+    <div class="item">
+      <div class="grow"><b>${esc(e.nome)}</b> <small>(${e.s}x${e.r} ${e.c?`· ${fn(e.c)}kg`:''})</small></div>
+      <button class="x" onclick="tempExList.splice(${idx},1);render()">×</button>
+    </div>
+  `).join('');
+}
+
+function addExTemp(){
+  const nome = $('newExNome').value.trim();
+  if(!nome){$('newExNome').focus();return}
+  tempExList.push({
+    nome,
+    s: +$('newExS').value || 3,
+    r: +$('newExR').value || 10,
+    c: +$('newExC').value || 0
+  });
+  $('newExNome').value = '';
+  $('newExS').value = '';
+  $('newExR').value = '';
+  $('newExC').value = '';
+  render();
+}
+
+function salvarFichaCompleta(){
+  const titulo = $('fichaTitulo').value.trim();
+  if(!titulo){$('fichaTitulo').focus();return}
+  if(!tempExList.length){alert('Adicione pelo menos um exercício à ficha!');return}
+  if(!S.fichas) S.fichas = [];
+  S.fichas.push({
+    id: Date.now(),
+    p: me,
+    titulo,
+    exercicios: [...tempExList]
+  });
+  tempExList = [];
+  save(); render();
+}
+
+function carregarFichaExec(){
+  const id = +$('execFichaSel').value;
+  const ficha = (S.fichas||[]).find(f=>f.id === id);
+  if(!ficha) return;
+
+  const html = `
+    <div class="rec-card" style="margin-top:10px;background:var(--card)">
+      <h4>Concluindo: ${esc(ficha.titulo)} (para ${nm(me)})</h4>
+      ${ficha.exercicios.map((ex, i)=>`
+        <div class="ex-row">
+          <b>${esc(ex.nome)}</b>
+          <div class="row" style="margin-top:4px">
+            <label class="fl">Séries<input id="ex_s_${i}" type="number" value="${ex.s}"></label>
+            <label class="fl">Reps<input id="ex_r_${i}" type="number" value="${ex.r}"></label>
+            <label class="fl">Carga (kg)<input id="ex_c_${i}" type="number" step="0.5" value="${ex.c}"></label>
+          </div>
+        </div>
+      `).join('')}
+      <button class="btn" onclick="finalizarExecFicha(${ficha.id})">${ICONS.check} Concluir e Registrar Treino</button>
+    </div>
+  `;
+  $('areaExecFicha').innerHTML = html;
+}
+
+function finalizarExecFicha(fichaId){
+  const ficha = (S.fichas||[]).find(f=>f.id === fichaId);
+  if(!ficha) return;
+
+  const exExecutados = ficha.exercicios.map((ex, i)=>({
+    nome: ex.nome,
+    s: +$(`ex_s_${i}`).value || ex.s,
+    r: +$(`ex_r_${i}`).value || ex.r,
+    c: +$(`ex_c_${i}`).value || ex.c
+  }));
+
+  if(!S.w) S.w = [];
+  S.w.push({
+    id: Date.now(),
+    p: me,
+    d: TODAY,
+    titulo: ficha.titulo,
+    exercicios: exExecutados
+  });
+
+  save(); render();
+  alert('Treino registrado no histórico com sucesso!');
+}
+
+/* RECEITAS */
+const CATS=['Todas','Café','Almoço','Jantar','Lanche','Sobremesa','Fit'];
+function vR(){
+  const recs = S.r || [];
+  const filtered = recs.filter(r => {
+    const mCat = !recipeCat || recipeCat === 'Todas' || r.cat === recipeCat;
+    const q = recipeSearch.toLowerCase();
+    return mCat && (!q || r.t.toLowerCase().includes(q) || (r.ing && r.ing.toLowerCase().includes(q)));
+  }).reverse();
+
+  return `<div class="card">
+    <h3>${ICONS.receitas} Nova Receita (por ${nm(me)})</h3>
+    <div class="row">
+      <select id="rcat" aria-label="Categoria">${CATS.filter(c=>c!=='Todas').map(c=>`<option>${c}</option>`).join('')}</select>
+      <input id="rtime" placeholder="Tempo (ex.: 20 min)">
+    </div>
+    <div class="row">
+      <input id="rt" placeholder="Título da Receita (ex.: Panqueca Proteica)">
+    </div>
+    <label class="fl">Ingredientes<textarea id="ring" placeholder="- 2 ovos&#10;- 1 banana&#10;- 30g de aveia"></textarea></label>
+    <label class="fl">Modo de Preparo<textarea id="rprep" placeholder="Amasse a banana, misture com os ovos e aveia, e doure na frigideira..."></textarea></label>
+    <button class="btn" onclick="addR()">Salvar Receita</button>
+  </div>
+  <div class="card">
+    <h3>Receitinhas (${recs.length})</h3>
+    <input type="text" placeholder="Buscar por nome ou ingrediente..." value="${esc(recipeSearch)}" oninput="recipeSearch=this.value;renderRecList()">
+    <div class="chips">${CATS.map(c=>`<button class="chip ${recipeCat===c||(!recipeCat&&c==='Todas')?'on':''}" onclick="recipeCat='${c}';render()">${c}</button>`).join('')}</div>
+    <div id="rec-list">${renderRecCards(filtered)}</div>
+  </div>`;
+}
+
+function renderRecCards(list){
+  if(!list.length) return '<div class="vm">Nenhuma receita encontrada.</div>';
+  return list.map(r => `
+    <div class="rec-card">
+      <div class="item">
+        ${dot(r.p)}
+        <div class="grow"><b>${esc(r.t)}</b><div class="sub">${nm(r.p)} · <span class="badge">${esc(r.cat)}</span>${r.time?` · ${ICONS.tempo} ${esc(r.time)}`:''}</div></div>
+        ${r.p === me ? `<button class="x" onclick="del('r',${r.id})">×</button>` : ''}
+      </div>
+      ${r.ing ? `<h4>Ingredientes</h4><div class="rec-body">${esc(r.ing)}</div>` : ''}
+      ${r.prep ? `<h4>Modo de Preparo</h4><div class="rec-body">${esc(r.prep)}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+function renderRecList(){
+  const recs = S.r || [];
+  const filtered = recs.filter(r => {
+    const mCat = !recipeCat || recipeCat === 'Todas' || r.cat === recipeCat;
+    const q = recipeSearch.toLowerCase();
+    return mCat && (!q || r.t.toLowerCase().includes(q) || (r.ing && r.ing.toLowerCase().includes(q)));
+  }).reverse();
+  const el = $('rec-list');
+  if(el) el.innerHTML = renderRecCards(filtered);
+}
+
+function addR(){
+  const t = $('rt').value.trim();
+  if(!t){$('rt').focus();return}
+  if(!S.r) S.r = [];
+  S.r.push({id: Date.now(), p: me, d: TODAY, cat: $('rcat').value, t, time: $('rtime').value.trim(), ing: $('ring').value.trim(), prep: $('rprep').value.trim()});
+  save();render();
+}
+
+function addA(p,ml){
+  if(!S.a) S.a = [];
+  S.a.push({id:Date.now(),p,d:TODAY,ml});
+  save();render();
+}
+
+/* PROGRESSO */
+const CM=[['cintura','Cintura','cm'],['quadril','Quadril','cm'],['braco','Braço','cm'],['coxa','Coxa','cm'],['peito','Peito','cm'],['gord','Gordura corporal','%'],['massa','Massa muscular','kg']];
+
+function vP(){
+  const ser=[0,1].map(i=>of('c',i).map(x=>({d:x.d,v:+x.peso})));
+  const L=[0,1].map(i=>{const b=of('c',i);return [b[b.length-1],b[b.length-2]]});
+
+  const row=(lab,k,u)=>{
+    if(!L.some(([a])=>a&&a[k]!=null))return '';
+    return `<tr><td>${lab}</td>${[0,1].map(i=>{const [a,b]=L[i];return `<td>${a&&a[k]!=null?fn(a[k])+' '+u+(b&&b[k]!=null?` <small>(${delta(a[k],b[k])})</small>`:''):'—'}</td>`}).join('')}</tr>`;
+  };
+
+  const tr0 = new Set((S.w||[]).filter(x=>x.p==0&&x.d.startsWith(YM)).map(x=>x.d)).size;
+  const tr1 = new Set((S.w||[]).filter(x=>x.p==1&&x.d.startsWith(YM)).map(x=>x.d)).size;
+  const hist=S.c.slice().sort(sd).reverse().slice(0,10);
+
+  return `
+  <div class="card">
+    <h3>${ICONS.progresso} Evolução de Peso do Casal</h3>
+    <div class="sub" style="margin-bottom:8px">Curva de peso de ambos no mesmo gráfico.</div>
+    ${chart(ser)}
+  </div>
+
+  <div class="card">
+    <h3>${ICONS.treino} Frequência (${YM.split('-').reverse().join('/')})</h3>
+    <div class="two" style="margin-top:8px">
+      <div class="item" style="border:0">
+        ${dot(0)}<div class="grow"><b>${nm(0)}</b></div><span class="badge" style="font-size:13px">${tr0} treinos</span>
+      </div>
+      <div class="item" style="border:0">
+        ${dot(1)}<div class="grow"><b>${nm(1)}</b></div><span class="badge" style="font-size:13px">${tr1} treinos</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>${ICONS.regua} Tabela Comparativa Corporal</h3>
+    ${S.c.length?`
+      <div class="tw">
+        <table>
+          <tr><th>Medida</th><th>${dot(0)}${nm(0)}</th><th>${dot(1)}${nm(1)}</th></tr>
+          ${row('Peso','peso','kg')}
+          ${CM.map(([k,l,u])=>row(l,k,u)).join('')}
+        </table>
+      </div>
+    `:'<div class="vm">Nenhuma medição registrada ainda. Salve a primeira abaixo!</div>'}
+  </div>
+
+  <div class="card">
+    <h3>${ICONS.plus} Nova Medição para ${nm(me)}</h3>
+    <div class="row"><input id="cdt" type="date" value="${TODAY}"></div>
+    <div class="row">
+      <label class="fl">Peso (kg)<input id="c_peso" type="number" step="0.1" min="0" placeholder="ex.: 65.5"></label>
+      ${CM.map(([k,l,u])=>`<label class="fl">${l} (${u})<input id="c_${k}" type="number" step="0.1" min="0"></label>`).join('')}
+    </div>
+    <button class="btn" onclick="addC()">Salvar Minha Medição</button>
+  </div>
+
+  <div class="card">
+    <h3>${ICONS.lista} Histórico de Medições</h3>
+    ${hist.length?hist.map(x=>`
+      <div class="item">
+        ${dot(x.p)}
+        <div class="grow">
+          <b>${nm(x.p)}</b>
+          <div class="sub">${fd(x.d)} · ${fn(x.peso)} kg ${x.cintura?` · Cintura ${x.cintura}cm`:''}</div>
+        </div>
+        ${x.p === me ? `<button class="x" onclick="del('c',${x.id})">×</button>` : ''}
+      </div>
+    `).join(''):'<div class="vm">Nenhuma medição registrada.</div>'}
+  </div>`;
+}
+
+function addC(){
+  const peso=+$('c_peso').value;
+  if(!peso){$('c_peso').focus();return}
+  const e={id:Date.now(),p:me,d:$('cdt').value||TODAY,peso};
+  CM.forEach(([k])=>{const v=+$('c_'+k).value;if(v)e[k]=v});
+  S.c.push(e);save();render();
+}
+
+function chart(ser){
+  const all=ser.flat();
+  if(!all.length)return '<div class="vm">Sem dados ainda.</div>';
+  const t=d=>+new Date(d),ds=all.map(x=>x.d).sort();
+  let x0=t(ds[0]),x1=t(ds[ds.length-1]),y0=Math.min(...all.map(x=>x.v)),y1=Math.max(...all.map(x=>x.v));
+  const lo=y0,hi=y1;
+  if(x1==x0)x1=x0+864e5;
+  if(y1==y0){y0-=1;y1+=1}
+  const pd=(y1-y0)*.15;y0-=pd;y1+=pd;
+  const X=d=>38+(t(d)-x0)/(x1-x0)*270,Y=v=>12+(1-(v-y0)/(y1-y0))*116;
+  const lines=ser.map((s,i)=>s.length?`<polyline style="fill:none;stroke:var(--l${i});stroke-width:2.5;stroke-linejoin:round" points="${s.map(p=>X(p.d)+','+Y(p.v)).join(' ')}"/>`+s.map(p=>`<circle cx="${X(p.d)}" cy="${Y(p.v)}" r="3.5" style="fill:var(--l${i})"/>`).join(''):'').join('');
+  return `<svg viewBox="0 0 320 150" width="100%" role="img"><line x1="38" y1="128" x2="308" y2="128" style="stroke:var(--line)"/><text class="ax" x="34" y="${Y(hi)+4}" text-anchor="end">${fn(hi)}</text><text class="ax" x="34" y="${Y(lo)+4}" text-anchor="end">${fn(lo)}</text>${lines}<text class="ax" x="38" y="145">${fd(ds[0])}</text><text class="ax" x="308" y="145" text-anchor="end">${fd(ds[ds.length-1])}</text></svg><div class="leg">${[0,1].map(i=>`<span><i style="background:var(--l${i})"></i>${nm(i)}</span>`).join('')}</div>`;
+}
+
+/* NÓS (CASAMENTO & CASA NOVA — SENHA "imhome") */
+function vC(){
+  if (!isWeddingUnlocked) {
+    return `
+    <div class="card" style="text-align:center;padding:28px 16px">
+      <div style="margin-bottom:12px;color:var(--btn)">${ICONS.lock.replace('class="icon sm"', 'class="icon" style="width:48px;height:48px"')}</div>
+      <h3>Área Protegida por Senha</h3>
+      <p class="sub" style="margin-bottom:16px">Digite a senha para acessar a aba Nós:</p>
+      <form onsubmit="unlockWedding(event)">
+        <div class="row" style="max-width:280px;margin:0 auto 12px">
+          <input type="password" id="weddingPassInput" placeholder="Sua senha..." style="text-align:center">
+        </div>
+        <button type="submit" class="btn" style="max-width:280px;margin:0 auto">${ICONS.check} Entrar</button>
+      </form>
+      <div id="weddingPassErr" style="color:#c4565a;font-size:13px;margin-top:10px;display:none;font-weight:700">Senha incorreta! Tente novamente.</div>
+    </div>`;
+  }
+
+  const diff = S.weddingDate ? Math.ceil((new Date(S.weddingDate) - new Date(TODAY)) / (1000 * 60 * 60 * 24)) : null;
+
+  return `
+  <div style="display:flex;justify-content:flex-end;margin-bottom:8px">
+    <button class="chip" onclick="isWeddingUnlocked=false;render()" style="font-size:11px">${ICONS.lock} Bloquear Aba</button>
+  </div>
+
+  <div class="card" style="border-top:5px solid var(--l0)">
+    <h3>${ICONS.cofre} Cofre & Meta do Casamento</h3>
+    <div class="row" style="margin-top:8px">
+      <label class="fl">Data do Casamento
+        <input type="date" value="${S.weddingDate||''}" onchange="setWeddingDate(this.value)">
+      </label>
+      <label class="fl">Meta de Orçamento (R$)
+        <input type="number" step="100" value="${S.weddingGoal||''}" placeholder="ex.: 30000" onchange="setWeddingGoal(this.value)">
+      </label>
+    </div>
+
+    ${diff !== null ? `
+      <div class="wedding-days" style="font-size:26px;text-align:center;margin:8px 0">
+        ${diff > 0 ? `Faltam ${diff} dias!` : (diff === 0 ? 'É HOJE!' : 'Já se casaram!')}
+      </div>
+    ` : ''}
+
+    <div class="kv">
+      <span>Valor Economizado no Cofre</span>
+      <b>${fc(S.weddingSaved||0)} / ${fc(S.weddingGoal||0)}</b>
+    </div>
+    <div class="meter"><i style="width:${Math.min(100, (S.weddingSaved||0)/(S.weddingGoal||1)*100)}%;background:var(--l0)"></i></div>
+
+    <div class="chips" style="margin-top:12px;justify-content:center">
+      <button class="chip" onclick="addSaved(100)">+ R$ 100</button>
+      <button class="chip" onclick="addSaved(500)">+ R$ 500</button>
+      <button class="chip" onclick="addSaved(1000)">+ R$ 1.000</button>
+      <button class="chip" style="background:#c4565a;color:#fff;border-color:#c4565a" onclick="resetSaved()">Zerar</button>
+    </div>
+  </div>
+
+  <div class="chips" style="justify-content:space-around;margin-bottom:14px">
+    <button class="chip ${subTabCasamento==='convidados'?'on':''}" onclick="subTabCasamento='convidados';render()">${ICONS.convidados} Convidados</button>
+    <button class="chip ${subTabCasamento==='fornecedores'?'on':''}" onclick="subTabCasamento='fornecedores';render()">${ICONS.fornecedores} Fornecedores</button>
+    <button class="chip ${subTabCasamento==='enxoval'?'on':''}" onclick="subTabCasamento='enxoval';render()">${ICONS.enxoval} Enxoval</button>
+    <button class="chip ${subTabCasamento==='moveis'?'on':''}" onclick="subTabCasamento='moveis';render()">${ICONS.moveis} Móveis & Eletros</button>
+  </div>
+
+  ${{
+    convidados: renderConvidados,
+    fornecedores: renderFornecedores,
+    enxoval: renderEnxoval,
+    moveis: renderMoveis
+  }[subTabCasamento]()}
+  `;
+}
+
+function unlockWedding(e){
+  if(e) e.preventDefault();
+  const input = $('weddingPassInput').value.trim();
+  if(input === 'imhome'){
+    isWeddingUnlocked = true;
+    render();
+  } else {
+    const err = $('weddingPassErr');
+    if(err) err.style.display = 'block';
+  }
+}
+
+function setWeddingDate(val){ S.weddingDate = val; save(); render(); }
+function setWeddingGoal(val){ S.weddingGoal = +val || 0; save(); render(); }
+function addSaved(val){ S.weddingSaved = (S.weddingSaved || 0) + val; save(); render(); }
+function resetSaved(){ if(confirm('Zerar o cofre do casamento?')){ S.weddingSaved = 0; save(); render(); } }
+
+function renderConvidados(){
+  const list = S.guests || [];
+  const confirmados = list.filter(g=>g.status==='confirmado').reduce((t,g)=>t+(+g.qtd||1),0);
+  const pendentes = list.filter(g=>g.status==='pendente').reduce((t,g)=>t+(+g.qtd||1),0);
+
+  return `
+  <div class="card">
+    <h3>${ICONS.convidados} Adicionar Convidado</h3>
+    <div class="row">
+      <input id="guestName" placeholder="Nome do Convidado">
+      <input id="guestQtd" type="number" min="1" value="1" placeholder="Qtd pessoas">
+    </div>
+    <div class="row">
+      <select id="guestSide">
+        <option value="0">Família de ${nm(0)}</option>
+        <option value="1">Família de ${nm(1)}</option>
+        <option value="2">Amigos do Casal</option>
+      </select>
+      <select id="guestStatus">
+        <option value="pendente">Pendente</option>
+        <option value="confirmado">Confirmado</option>
+        <option value="recusado">Recusado</option>
+      </select>
+    </div>
+    <button class="btn" onclick="addGuest()">${ICONS.plus} Adicionar Convidado</button>
+  </div>
+
+  <div class="card">
+    <h3>Lista de Convidados (${list.length})</h3>
+    <div class="sub" style="margin-bottom:10px">
+      Total de Pessoas: <b>${confirmados + pendentes}</b> (${confirmados} Confirmados · ${pendentes} Pendentes)
+    </div>
+    ${list.length ? list.map(g => `
+      <div class="item">
+        ${dot(g.side)}
+        <div class="grow">
+          <b>${esc(g.name)}</b> <small>(${g.qtd} pax)</small>
+          <div class="sub">${g.side==0?nm(0):g.side==1?nm(1):'Amigos'}</div>
+        </div>
+        <button class="chip ${g.status==='confirmado'?'on':''}" onclick="toggleGuestStatus(${g.id})" style="font-size:11px;padding:3px 8px">
+          ${g.status==='confirmado'? ICONS.check + ' Confirmado' : g.status==='recusado'? ICONS.cancel + ' Recusado' : ICONS.pending + ' Pendente'}
+        </button>
+        <button class="x" onclick="delGuest(${g.id})">×</button>
+      </div>
+    `).join('') : '<div class="vm">Nenhum convidado adicionado ainda.</div>'}
+  </div>`;
+}
+
+function addGuest(){
+  const name = $('guestName').value.trim();
+  if(!name){$('guestName').focus();return}
+  if(!S.guests) S.guests = [];
+  S.guests.push({
+    id: Date.now(),
+    name,
+    qtd: +$('guestQtd').value || 1,
+    side: +$('guestSide').value,
+    status: $('guestStatus').value
+  });
+  save(); render();
+}
+
+function toggleGuestStatus(id){
+  const g = (S.guests||[]).find(x=>x.id===id);
+  if(!g) return;
+  const statusSeq = ['pendente', 'confirmado', 'recusado'];
+  const nextIdx = (statusSeq.indexOf(g.status) + 1) % 3;
+  g.status = statusSeq[nextIdx];
+  save(); render();
+}
+
+function delGuest(id){
+  S.guests = (S.guests||[]).filter(x=>x.id!==id);
+  save(); render();
+}
+
+function renderFornecedores(){
+  const list = S.vendors || [];
+  const totalContratos = list.reduce((t,v)=>t+(+v.total||0),0);
+  const totalPago = list.reduce((t,v)=>t+(+v.paid||0),0);
+  const restante = totalContratos - totalPago;
+
+  const cats = ['Buffet','Fotografia','Decoração','Local','DJ/Som','Cerimonial','Bolo/Doces','Vestido/Terno','Outros'];
+
+  return `
+  <div class="card">
+    <h3>${ICONS.fornecedores} Cadastrar Fornecedor</h3>
+    <div class="row">
+      <select id="vCat">${cats.map(c=>`<option>${c}</option>`).join('')}</select>
+      <input id="vName" placeholder="Nome da Empresa / Profissional">
+    </div>
+    <div class="row">
+      <input id="vTotal" type="number" placeholder="Valor Total (R$)">
+      <input id="vPaid" type="number" placeholder="Valor Já Pago (R$)">
+    </div>
+    <button class="btn" onclick="addVendor()">${ICONS.plus} Salvar Fornecedor</button>
+  </div>
+
+  <div class="card">
+    <h3>Contratos & Fornecedores (${list.length})</h3>
+    <div class="sub" style="margin-bottom:10px">
+      Total: <b>${fc(totalContratos)}</b> · Pago: <b style="color:#155724">${fc(totalPago)}</b> · Restante: <b style="color:#721c24">${fc(restante)}</b>
+    </div>
+    ${list.length ? list.map(v => `
+      <div class="rec-card">
+        <div class="item">
+          <div class="grow">
+            <b>${esc(v.name)}</b> <span class="badge">${esc(v.cat)}</span>
+            <div class="sub">Total: ${fc(v.total)} · Pago: ${fc(v.paid)}</div>
+          </div>
+          <button class="x" onclick="delVendor(${v.id})">×</button>
+        </div>
+        <div class="meter"><i style="width:${Math.min(100, (v.paid/v.total)*100)}%;background:var(--btn)"></i></div>
+        <div class="row" style="margin-top:8px">
+          <button class="btn btn-sm btn-sec" onclick="addVendorPaid(${v.id}, 100)">+ R$ 100 pago</button>
+          <button class="btn btn-sm btn-sec" onclick="addVendorPaid(${v.id}, 500)">+ R$ 500 pago</button>
+        </div>
+      </div>
+    `).join('') : '<div class="vm">Nenhum fornecedor cadastrado.</div>'}
+  </div>`;
+}
+
+function addVendor(){
+  const name = $('vName').value.trim();
+  const total = +$('vTotal').value || 0;
+  if(!name){$('vName').focus();return}
+  if(!S.vendors) S.vendors = [];
+  S.vendors.push({
+    id: Date.now(),
+    cat: $('vCat').value,
+    name,
+    total,
+    paid: +$('vPaid').value || 0
+  });
+  save(); render();
+}
+
+function addVendorPaid(id, val){
+  const v = (S.vendors||[]).find(x=>x.id===id);
+  if(!v) return;
+  v.paid = Math.min(v.total, (v.paid || 0) + val);
+  save(); render();
+}
+
+function delVendor(id){
+  S.vendors = (S.vendors||[]).filter(x=>x.id!==id);
+  save(); render();
+}
+
+const ENXOVAL_CATS = ['Todas','Cozinha','Quarto','Banheiro','Sala','Lavanderia','Outros'];
+function renderEnxoval(){
+  const list = S.enxoval || [];
+  const filtered = list.filter(item => enxovalCatSel === 'Todas' || item.cat === enxovalCatSel);
+  const doneCount = list.filter(i=>i.done).length;
+
+  return `
+  <div class="card">
+    <h3>${ICONS.enxoval} Novo Item de Enxoval</h3>
+    <div class="row">
+      <select id="eCat">${ENXOVAL_CATS.filter(c=>c!=='Todas').map(c=>`<option>${c}</option>`).join('')}</select>
+      <input id="eItem" placeholder="Item (ex.: Jogo de Panelas, Toalhas)">
+    </div>
+    <button class="btn" onclick="addEnxoval()">${ICONS.plus} Adicionar ao Enxoval</button>
+  </div>
+
+  <div class="card">
+    <h3>Checklist de Enxoval (${doneCount}/${list.length} adquiridos)</h3>
+    <div class="chips">
+      ${ENXOVAL_CATS.map(c=>`<button class="chip ${enxovalCatSel===c?'on':''}" onclick="enxovalCatSel='${c}';render()">${c}</button>`).join('')}
+    </div>
+    <div style="margin-top:8px">
+      ${filtered.length ? filtered.map(i => `
+        <div class="task-item ${i.done ? 'done' : ''}">
+          <input type="checkbox" ${i.done ? 'checked' : ''} onchange="toggleEnxoval(${i.id})" style="width:20px;height:20px">
+          <span class="grow"><b>${esc(i.item)}</b> <small>(${i.cat})</small></span>
+          <button class="x" onclick="delEnxoval(${i.id})">×</button>
+        </div>
+      `).join('') : '<div class="vm">Nenhum item nesta categoria.</div>'}
+    </div>
+  </div>`;
+}
+
+function addEnxoval(){
+  const item = $('eItem').value.trim();
+  if(!item){$('eItem').focus();return}
+  if(!S.enxoval) S.enxoval = [];
+  S.enxoval.push({
+    id: Date.now(),
+    cat: $('eCat').value,
+    item,
+    done: false
+  });
+  save(); render();
+}
+
+function toggleEnxoval(id){
+  const i = (S.enxoval||[]).find(x=>x.id===id);
+  if(i){ i.done = !i.done; save(); render(); }
+}
+
+function delEnxoval(id){
+  S.enxoval = (S.enxoval||[]).filter(x=>x.id!==id);
+  save(); render();
+}
+
+function renderMoveis(){
+  const list = S.furniture || [];
+  const totalEst = list.reduce((t,f)=>t+(+f.price||0),0);
+  const totalComprado = list.filter(f=>f.done).reduce((t,f)=>t+(+f.price||0),0);
+
+  return `
+  <div class="card">
+    <h3>${ICONS.moveis} Novo Móvel / Eletrodoméstico</h3>
+    <div class="row">
+      <input id="fName" placeholder="Móvel/Eletro (ex.: Geladeira Inverse)">
+      <input id="fPrice" type="number" placeholder="Preço Est. (R$)">
+    </div>
+    <div class="row">
+      <select id="fPriority">
+        <option value="Alta">Alta Prioridade</option>
+        <option value="Média" selected>Média Prioridade</option>
+        <option value="Baixa">Baixa Prioridade</option>
+      </select>
+    </div>
+    <button class="btn" onclick="addFurniture()">${ICONS.plus} Salvar Item</button>
+  </div>
+
+  <div class="card">
+    <h3>Guia de Móveis & Eletros (${list.length})</h3>
+    <div class="sub" style="margin-bottom:10px">
+      Total Estimado: <b>${fc(totalEst)}</b> · Comprado: <b style="color:#155724">${fc(totalComprado)}</b>
+    </div>
+    <div style="margin-top:8px">
+      ${list.length ? list.map(f => `
+        <div class="task-item ${f.done ? 'done' : ''}">
+          <input type="checkbox" ${f.done ? 'checked' : ''} onchange="toggleFurniture(${f.id})" style="width:20px;height:20px">
+          <div class="grow">
+            <span><b>${esc(f.name)}</b> ${f.price ? `· ${fc(f.price)}` : ''}</span>
+            <span class="badge ${f.priority==='Alta'?'badge-red':f.priority==='Média'?'badge-yellow':'badge-green'}" style="font-size:10px">${f.priority}</span>
+          </div>
+          <button class="x" onclick="delFurniture(${f.id})">×</button>
+        </div>
+      `).join('') : '<div class="vm">Nenhum móvel ou eletrodoméstico adicionado.</div>'}
+    </div>
+  </div>`;
+}
+
+function addFurniture(){
+  const name = $('fName').value.trim();
+  if(!name){$('fName').focus();return}
+  if(!S.furniture) S.furniture = [];
+  S.furniture.push({
+    id: Date.now(),
+    name,
+    price: +$('fPrice').value || 0,
+    priority: $('fPriority').value,
+    done: false
+  });
+  save(); render();
+}
+
+function toggleFurniture(id){
+  const f = (S.furniture||[]).find(x=>x.id===id);
+  if(f){ f.done = !f.done; save(); render(); }
+}
+
+function delFurniture(id){
+  S.furniture = (S.furniture||[]).filter(x=>x.id!==id);
+  save(); render();
+}
+
+/* PERFIL */
+function vE(){
+  const curCfg = S.fbConfig ? JSON.stringify(S.fbConfig) : '';
+
+  return `
+  <div class="card">
+    <h3>Perfil Ativo neste Dispositivo</h3>
+    <div class="sub" style="margin-bottom:8px">Você está logado(a) como <b>${nm(me)}</b>. Escolha abaixo para trocar o usuário deste celular:</div>
+    <div class="chips">
+      <button class="chip ${me===0?'on':''}" onclick="confirmSelectUser(0)">Giovana</button>
+      <button class="chip ${me===1?'on':''}" onclick="confirmSelectUser(1)">Ian</button>
+    </div>
+  </div>
+
+  <div class="card" style="border-top:5px solid var(--p${me})">
+    <h3>Editar Meu Perfil (${nm(me)})</h3>
+    <div class="row">
+      <label class="fl">Nome<input value="${esc(S.n[me])}" maxlength="16" onchange="setN(${me},this.value)"></label>
+      <label class="fl">Altura (cm)<input type="number" value="${esc(S.pf[me].alt)}" onchange="setP(${me},'alt',this.value)"></label>
+    </div>
+    <div class="row"><label class="fl">Objetivo<input value="${esc(S.pf[me].obj)}" onchange="setP(${me},'obj',this.value)"></label></div>
+    <div class="row">
+      <label class="fl">Meta de peso (kg)<input type="number" step="0.1" value="${esc(S.pf[me].mp)}" onchange="setP(${me},'mp',this.value)"></label>
+      <label class="fl">Meta de água (mL)<input type="number" value="${esc(S.pf[me].ma)}" onchange="setP(${me},'ma',this.value)"></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>${ICONS.nuvem} Conexão de Banco na Nuvem (Firebase)</h3>
+    <textarea id="fbConfigInput" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}'>${esc(curCfg)}</textarea>
+    <button class="btn" style="margin-top:8px" onclick="saveFbConfig()">Salvar e Conectar Nuvem</button>
+  </div>
+
+  <div class="card">
+    <h3>${ICONS.backup} Backup Manual</h3>
+    <div class="row">
+      <button class="btn btn-sec" onclick="exportData()">Exportar JSON</button>
+      <button class="btn btn-sec" onclick="$('impFile').click()">Importar Backup</button>
+      <input type="file" id="impFile" accept=".json" style="display:none" onchange="importData(this)">
+    </div>
+  </div>`;
+}
+
+function setN(i,v){S.n[i]=v.trim()||S.n[i];save();render()}
+function setP(i,k,v){S.pf[i][k]=v;save();render()}
+function del(k,id){S[k]=(S[k]||[]).filter(x=>x.id!=id);save();render()}
+
+function saveFbConfig(){
+  const val = $('fbConfigInput').value.trim();
+  if(!val){S.fbConfig = null;save();alert('Configuração de nuvem removida.');render();return;}
+  try {
+    S.fbConfig = JSON.parse(val);
+    save();setupFirebase();alert('Conectado à nuvem!');render();
+  } catch(e) {alert('JSON inválido.');}
+}
+
+function exportData(){
+  const blob = new Blob([JSON.stringify(S, null, 2)], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `nosso-progresso-backup-${TODAY}.json`;
+  a.click();
+}
+
+function importData(input){
+  const file = input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      S = Object.assign(DEF(), JSON.parse(e.target.result));
+      save();render();alert('Backup importado!');
+    } catch(err) {alert('Arquivo inválido.');}
+  };
+  reader.readAsText(file);
+}
+
+setupFirebase();
+render();
+</script>
+</body>
+</html>
